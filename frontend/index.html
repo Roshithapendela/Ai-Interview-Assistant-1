@@ -35,6 +35,26 @@
             transform: translateX(4px);
         }
 
+        .difficulty-btn.active {
+            box-shadow: 0 0 15px currentColor;
+            transform: scale(1.05);
+        }
+
+        .difficulty-btn[data-difficulty="Easy"].active {
+            background: rgba(34, 197, 94, 0.2) !important;
+            border-color: rgba(34, 197, 94, 0.6);
+        }
+
+        .difficulty-btn[data-difficulty="Medium"].active {
+            background: rgba(234, 179, 8, 0.2) !important;
+            border-color: rgba(234, 179, 8, 0.6);
+        }
+
+        .difficulty-btn[data-difficulty="Hard"].active {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: rgba(239, 68, 68, 0.6);
+        }
+
         .recording-active {
             animation: pulse 1.5s infinite;
         }
@@ -142,6 +162,31 @@
                     </div>
                     <span class="font-medium text-sm text-white">CSS</span>
                 </button>
+            </div>
+
+            <!-- Difficulty Level Selection -->
+            <div class="mt-6 pt-6 border-t border-zinc-800/50">
+                <h3 class="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-3">Difficulty Level</h3>
+                <div class="flex flex-row lg:flex-col gap-2">
+                    <button class="difficulty-btn flex items-center gap-2 bg-green-500/10 hover:bg-green-500/20 border border-green-500/30 rounded-lg p-2 transition-all duration-200 text-left flex-1 lg:flex-auto active" data-difficulty="Easy">
+                        <div class="w-6 h-6 bg-green-500/20 rounded-md flex items-center justify-center">
+                            <i class="fas fa-leaf text-green-400 text-xs"></i>
+                        </div>
+                        <span class="font-medium text-xs text-green-300">Easy</span>
+                    </button>
+                    <button class="difficulty-btn flex items-center gap-2 bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 rounded-lg p-2 transition-all duration-200 text-left flex-1 lg:flex-auto" data-difficulty="Medium">
+                        <div class="w-6 h-6 bg-yellow-500/20 rounded-md flex items-center justify-center">
+                            <i class="fas fa-th text-yellow-400 text-xs"></i>
+                        </div>
+                        <span class="font-medium text-xs text-yellow-300">Medium</span>
+                    </button>
+                    <button class="difficulty-btn flex items-center gap-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 rounded-lg p-2 transition-all duration-200 text-left flex-1 lg:flex-auto" data-difficulty="Hard">
+                        <div class="w-6 h-6 bg-red-500/20 rounded-md flex items-center justify-center">
+                            <i class="fas fa-fire text-red-400 text-xs"></i>
+                        </div>
+                        <span class="font-medium text-xs text-red-300">Hard</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Footer -->
@@ -288,6 +333,36 @@
                                         Areas of Improvement
                                     </h4>
                                     <p id="improvementText" class="text-gray-200 leading-relaxed text-sm"></p>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons (PDF & Email) -->
+                            <div class="flex flex-col sm:flex-row gap-3 mt-6 p-4 bg-zinc-900/30 rounded-xl border border-zinc-800/50">
+                                <button id="downloadPdfBtn" class="flex-1 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Download PDF
+                                </button>
+                                <button id="emailFeedbackBtn" class="flex-1 bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 text-purple-300 px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Report
+                                </button>
+                            </div>
+
+                            <!-- Email Modal (hidden by default) -->
+                            <div id="emailModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-w-md w-full">
+                                    <h3 class="text-xl font-bold gradient-heading mb-4">Email Feedback Report</h3>
+                                    <p class="text-gray-400 text-sm mb-4">Enter your email address to receive the interview feedback report</p>
+                                    <input type="email" id="emailInput" placeholder="your.email@example.com" class="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 mb-4">
+                                    <div class="flex gap-3">
+                                        <button id="sendEmailBtn" class="flex-1 bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all">
+                                            Send Email
+                                        </button>
+                                        <button id="cancelEmailBtn" class="px-6 py-3 border border-zinc-700 text-gray-300 rounded-lg font-semibold hover:border-zinc-500 transition-all">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                    <p id="emailStatus" class="text-sm mt-3 hidden"></p>
                                 </div>
                             </div>
 
